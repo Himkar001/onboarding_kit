@@ -1,0 +1,34 @@
+[MASTER]
+ignore=onboarding_env
+jobs=1
+
+[MESSAGES CONTROL]
+disable=
+    C0114,  # missing-module-docstring
+    C0116,  # missing-function-docstring
+    R0903,  # too-few-public-methods
+    R0913,  # too-many-arguments
+    W0703   # broad-except
+
+[FORMAT]
+max-line-length=100
+
+[BASIC]
+good-names=i,j,k,df,x,y,v
+
+[DESIGN]
+max-args=6
+max-locals=15
+max-returns=6
+max-branches=12
+max-statements=50
+
+[SIMILARITIES]
+min-similarity-lines=4
+
+[REPORTS]
+output-format=text
+reports=no
+
+[TYPECHECK]
+ignored-modules=numpy,requests

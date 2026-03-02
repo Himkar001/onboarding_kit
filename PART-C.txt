@@ -1,0 +1,85 @@
+Q1: Conceptual — Explain virtual environments
+A Python virtual environment is an isolated workspace that contains its own Python interpreter and installed libraries, separate from the system-wide setup. Developers use virtual environments to avoid dependency conflicts between projects and to ensure consistent behavior across different machines. Without a virtual environment, installing or upgrading packages for one project can break others that depend on different versions.
+Real-world analogy: it’s like having separate kitchens for different cuisines—each kitchen has its own ingredients, so recipes don’t interfere with each other.
+
+Q2: Coding — Fix and improve this code
+import os, sys, json
+def checkVersion():
+v = sys.version_info
+if v.major >= 3 and v.minor>=11:
+return "Good"
+else:
+return "Bad"
+result = checkVersion()
+temp = 42
+print( "Version status:" , result )
+
+
+The 5 Issues
+Multiple imports on one line (import os, sys, json) → violates PEP8
+Unused imports (os, json) → Pylint warning
+Incorrect indentation → code will not run
+Function naming not snake_case (checkVersion) → PEP8 violation
+Unused variable (temp) → Pylint warning
+"""
+Check whether the current Python version meets the minimum requirement.
+"""
+
+import sys
+
+
+def check_version() -> str:
+    """Check if Python version is 3.11 or higher."""
+    version = sys.version_info
+
+    if version.major >= 3 and version.minor >= 11:
+        return "Good"
+
+    return "Bad"
+
+
+def main() -> None:
+    """Main execution function."""
+    result = check_version()
+    print("Version status:", result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+Q3: Debug/Analyze
+A junior developer says: "I installed numpy but Python says ModuleNotFoundError: No module named'numpy'". Give 3 possible causes and the diagnostic command for each
+
+Cause 1: Installed in a different Python environment
+
+Reason: numpy was installed globally, but the script runs inside a virtual environment (or vice versa).
+
+Diagnostic command:
+
+pip show numpy
+python -m pip show numpy
+
+If one shows output and the other doesn’t → environment mismatch.
+
+Cause 2: Virtual environment not activated
+
+Reason: The developer installed numpy correctly but forgot to activate the virtual environment before running Python.
+
+Diagnostic command:
+
+where python   # Windows
+which python   # macOS/Linux
+
+Check whether Python is coming from the virtual environment path.
+
+Cause 3: Multiple Python versions installed
+
+Reason: pip is linked to one Python version, while python points to another.
+
+Diagnostic command:
+
+python --version
+pip --version
+
+If versions don’t match → numpy was installed for a different Python interpreter.

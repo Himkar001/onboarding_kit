@@ -1,0 +1,67 @@
+Exact Prompt Used to Generate .pylintrc
+
+Prompt given to AI assistant:
+
+“Generate a beginner-friendly .pylintrc configuration file for a small Python AI/ML project.
+The project uses virtual environments, basic scripts, and standard libraries.
+The configuration should enforce good coding practices without being overly strict.
+Avoid rules that are too advanced or noisy for beginners, allow reasonable line length,
+and include comments explaining key sections of the config.”
+
+
+notepad .pylintrc
+
+Paste the following exact content and save:
+
+[MASTER]
+ignore=onboarding_env
+jobs=1
+
+[MESSAGES CONTROL]
+disable=
+    C0114,  # missing-module-docstring
+    C0116,  # missing-function-docstring
+    R0903,  # too-few-public-methods
+    R0913,  # too-many-arguments
+    W0703   # broad-except
+
+[FORMAT]
+max-line-length=100
+
+[BASIC]
+good-names=i,j,k,df,x,y,v
+
+[DESIGN]
+max-args=6
+max-locals=15
+max-returns=6
+max-branches=12
+max-statements=50
+
+[SIMILARITIES]
+min-similarity-lines=4
+
+[REPORTS]
+output-format=text
+reports=no
+
+[TYPECHECK]
+ignored-modules=numpy,requests
+
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> notepad .pylintrc
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> pylint --rcfile=.pylintrc onboard.py
+************* Module onboard
+onboard.py:53:19: C0207: Use sys.prefix.rsplit('\\', maxsplit=1)[-1] instead (use-maxsplit-arg)
+
+------------------------------------------------------------------
+Your code has been rated at 9.91/10 (previous run: 9.15/10, +0.75)
+
+The AI-generated .pylintrc configuration was well-suited for a beginner-friendly AI/ML project. It correctly disabled overly strict rules such as missing docstrings for every function and class, which can overwhelm new developers. The relaxed line-length limit and ignored virtual environment directory were practical and aligned with real-world workflows.
+
+The configuration also struck a good balance by keeping important design checks like limits on arguments, branches, and statements, encouraging readable and maintainable code without being excessively restrictive. Ignoring common AI/ML libraries such as NumPy and Requests helped reduce false positives during static analysis.
+
+However, I would refine the configuration by re-enabling function-level docstrings once the project matures, as documentation becomes more important at scale. Additionally, disabling broad-except entirely may be too lenient; a warning rather than full suppression could better teach error-handling discipline.
+
+Overall, the AI performed well in generating a usable baseline configuration. With minor adjustments over time, this .pylintrc can evolve alongside developer experience and project complexity.
+
+

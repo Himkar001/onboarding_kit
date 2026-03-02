@@ -1,0 +1,224 @@
+PS C:\Users\himkar vashistha\Desktop\ONBOARD> python -m venv onboarding_env
+PS C:\Users\himkar vashistha\Desktop\ONBOARD> dir
+
+
+    Directory: C:\Users\himkar vashistha\Desktop\ONBOARD
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        02-03-2026     22:05                onboarding_env
+-a----        02-03-2026     22:11             23 onboard.py
+-a----        02-03-2026     22:08            762 requirements.txt
+-a----        02-03-2026     22:03              0 setup_report.txt.txt
+
+
+PS C:\Users\himkar vashistha\Desktop\ONBOARD> onboarding_env\Scripts\Activate.ps1
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> python -m pip install --upgrade pip
+Requirement already satisfied: pip in c:\users\himkar vashistha\desktop\onboard\onboarding_env\lib\site-packages (22.3.1)
+Collecting pip
+  Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 12.6 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 22.3.1
+    Uninstalling pip-22.3.1:
+      Successfully uninstalled pip-22.3.1
+Successfully installed pip-26.0.1
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> pip install pylint black numpy requests
+Requirement already satisfied: pylint in .\onboarding_env\lib\site-packages (4.0.5)
+Requirement already satisfied: black in .\onboarding_env\lib\site-packages (26.1.0)
+Requirement already satisfied: numpy in .\onboarding_env\lib\site-packages (2.2.6)
+Requirement already satisfied: requests in .\onboarding_env\lib\site-packages (2.32.5)
+Requirement already satisfied: astroid<=4.1.dev0,>=4.0.2 in .\onboarding_env\lib\site-packages (from pylint) (4.0.4)
+Requirement already satisfied: colorama>=0.4.5 in .\onboarding_env\lib\site-packages (from pylint) (0.4.6)
+Requirement already satisfied: dill>=0.2 in .\onboarding_env\lib\site-packages (from pylint) (0.4.1)
+Requirement already satisfied: isort!=5.13,<9,>=5 in .\onboarding_env\lib\site-packages (from pylint) (8.0.1)
+Requirement already satisfied: mccabe<0.8,>=0.6 in .\onboarding_env\lib\site-packages (from pylint) (0.7.0)
+Requirement already satisfied: platformdirs>=2.2 in .\onboarding_env\lib\site-packages (from pylint) (4.9.2)
+Requirement already satisfied: tomli>=1.1 in .\onboarding_env\lib\site-packages (from pylint) (2.4.0)
+Requirement already satisfied: tomlkit>=0.10.1 in .\onboarding_env\lib\site-packages (from pylint) (0.14.0)
+Requirement already satisfied: typing-extensions>=4 in .\onboarding_env\lib\site-packages (from astroid<=4.1.dev0,>=4.0.2->pylint) (4.15.0)
+Requirement already satisfied: click>=8.0.0 in .\onboarding_env\lib\site-packages (from black) (8.3.1)
+Requirement already satisfied: mypy-extensions>=0.4.3 in .\onboarding_env\lib\site-packages (from black) (1.1.0)
+Requirement already satisfied: packaging>=22.0 in .\onboarding_env\lib\site-packages (from black) (26.0)
+Requirement already satisfied: pathspec>=1.0.0 in .\onboarding_env\lib\site-packages (from black) (1.0.4)
+Requirement already satisfied: pytokens>=0.3.0 in .\onboarding_env\lib\site-packages (from black) (0.4.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in .\onboarding_env\lib\site-packages (from requests) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in .\onboarding_env\lib\site-packages (from requests) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in .\onboarding_env\lib\site-packages (from requests) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in .\onboarding_env\lib\site-packages (from requests) (2026.2.25)
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> pip list
+Package            Version
+------------------ ---------
+astroid            4.0.4
+black              26.1.0
+certifi            2026.2.25
+charset-normalizer 3.4.4
+click              8.3.1
+colorama           0.4.6
+dill               0.4.1
+idna               3.11
+isort              8.0.1
+mccabe             0.7.0
+mypy_extensions    1.1.0
+numpy              2.2.6
+packaging          26.0
+pathspec           1.0.4
+pip                26.0.1
+platformdirs       4.9.2
+pylint             4.0.5
+pytokens           0.4.1
+requests           2.32.5
+setuptools         65.5.0
+tomli              2.4.0
+tomlkit            0.14.0
+typing_extensions  4.15.0
+urllib3            2.6.3
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> pip freeze > requirements.txt
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> type requirements.txt
+astroid==4.0.4
+black==26.1.0
+certifi==2026.2.25
+charset-normalizer==3.4.4
+click==8.3.1
+colorama==0.4.6
+dill==0.4.1
+idna==3.11
+isort==8.0.1
+mccabe==0.7.0
+mypy_extensions==1.1.0
+numpy==2.2.6
+packaging==26.0
+pathspec==1.0.4
+platformdirs==4.9.2
+pylint==4.0.5
+pytokens==0.4.1
+requests==2.32.5
+tomli==2.4.0
+tomlkit==0.14.0
+typing_extensions==4.15.0
+urllib3==2.6.3
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> notepad onboard.py
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> black onboard.py
+reformatted onboard.py
+
+All done! ✨ 🍰 ✨
+1 file reformatted.
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> python onboard.py
+=== Developer Onboarding Check ===
+[PASS] Python version: 3.10.10 (>= 3.10 required)
+[PASS] Virtual environment: Active (onboarding_env)
+[PASS] pylint installed: version 4.0.5
+[PASS] black installed: version 26.1.0
+[PASS] Internet connectivity: OK
+[PASS] numpy installed: version 2.2.6
+
+Installed packages:
+Package            Version
+------------------ ---------
+astroid            4.0.4
+black              26.1.0
+certifi            2026.2.25
+charset-normalizer 3.4.4
+click              8.3.1
+colorama           0.4.6
+dill               0.4.1
+idna               3.11
+isort              8.0.1
+mccabe             0.7.0
+mypy_extensions    1.1.0
+numpy              2.2.6
+packaging          26.0
+pathspec           1.0.4
+pip                26.0.1
+platformdirs       4.9.2
+pylint             4.0.5
+pytokens           0.4.1
+requests           2.32.5
+setuptools         65.5.0
+tomli              2.4.0
+tomlkit            0.14.0
+typing_extensions  4.15.0
+urllib3            2.6.3
+
+
+---
+Result: 6/6
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> dir setup_report.txt
+
+
+    Directory: C:\Users\himkar vashistha\Desktop\ONBOARD
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        02-03-2026     22:18            990 setup_report.txt
+
+
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> type setup_report.txt
+[PASS] Python version: 3.10.10 (>= 3.10 required)
+[PASS] Virtual environment: Active (onboarding_env)
+[PASS] pylint installed: version 4.0.5
+[PASS] black installed: version 26.1.0
+[PASS] Internet connectivity: OK
+[PASS] numpy installed: version 2.2.6
+
+Installed packages:
+Package            Version
+------------------ ---------
+astroid            4.0.4
+black              26.1.0
+certifi            2026.2.25
+charset-normalizer 3.4.4
+click              8.3.1
+colorama           0.4.6
+dill               0.4.1
+idna               3.11
+isort              8.0.1
+mccabe             0.7.0
+mypy_extensions    1.1.0
+numpy              2.2.6
+packaging          26.0
+pathspec           1.0.4
+pip                26.0.1
+platformdirs       4.9.2
+pylint             4.0.5
+pytokens           0.4.1
+requests           2.32.5
+setuptools         65.5.0
+tomli              2.4.0
+tomlkit            0.14.0
+typing_extensions  4.15.0
+urllib3            2.6.3
+
+
+---
+Result: 6/6
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> dir
+
+
+    Directory: C:\Users\himkar vashistha\Desktop\ONBOARD
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        02-03-2026     22:05                onboarding_env
+-a----        02-03-2026     22:17           3232 onboard.py
+-a----        02-03-2026     22:15            762 requirements.txt
+-a----        02-03-2026     22:18            990 setup_report.txt
+
+
+(onboarding_env) PS C:\Users\himkar vashistha\Desktop\ONBOARD> pylint onboard.py
+************* Module onboard
+onboard.py:16:0: C0116: Missing function or method docstring (missing-function-docstring)
+onboard.py:32:0: C0116: Missing function or method docstring (missing-function-docstring)
+onboard.py:34:19: C0207: Use sys.prefix.rsplit('\\', maxsplit=1)[-1] instead (use-maxsplit-arg)
+onboard.py:42:0: C0116: Missing function or method docstring (missing-function-docstring)
+onboard.py:53:0: C0116: Missing function or method docstring (missing-function-docstring)
+onboard.py:66:0: C0116: Missing function or method docstring (missing-function-docstring)
+onboard.py:75:0: C0116: Missing function or method docstring (missing-function-docstring)
+onboard.py:86:0: C0116: Missing function or method docstring (missing-function-docstring)
+
+-----------------------------------
+Your code has been rated at 8.90/10
